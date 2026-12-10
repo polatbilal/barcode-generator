@@ -2,20 +2,84 @@
 @tailwind components;
 @tailwind utilities;
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+/* polat.dev theme (light by default). Colors are RGB channels so Tailwind opacity modifiers work.
+   The dark block must come after :root so it wins at equal specificity. */
+:root,
+[data-theme="light"] {
+  color-scheme: light;
+  --pd-bg: 238 244 241;
+  --pd-bar: 255 255 255;
+  --pd-win: 255 255 255;
+  --pd-side: 242 247 244;
+  --pd-field: 248 251 249;
+  --pd-hov: 230 239 235;
+  --pd-sel: 217 238 228;
+  --pd-text: 34 50 44;
+  --pd-hi: 12 26 21;
+  --pd-muted: 86 107 99;
+  --pd-dim: 122 142 134;
+  --pd-line: 225 234 230;
+  --pd-line2: 203 218 211;
+  --pd-accent: 5 150 105;
+  --pd-accent2: 4 120 87;
+  --pd-ink: 255 255 255;
+  --pd-amber: 180 83 9;
+  --pd-rose: 225 29 72;
+  --pd-card-shadow: 0 12px 32px -20px rgba(12, 40, 30, 0.25);
+  --pd-page-shadow: 0 16px 32px -18px rgba(12, 40, 30, 0.3);
+  --pd-glow: rgba(16, 185, 129, 0.1);
+  --pd-glow2: rgba(56, 189, 248, 0.06);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+[data-theme="dark"] {
+  color-scheme: dark;
+  --pd-bg: 19 32 28;
+  --pd-bar: 24 41 36;
+  --pd-win: 28 47 41;
+  --pd-side: 34 56 48;
+  --pd-field: 22 37 31;
+  --pd-hov: 39 65 58;
+  --pd-sel: 42 74 62;
+  --pd-text: 221 233 228;
+  --pd-hi: 245 250 248;
+  --pd-muted: 163 188 178;
+  --pd-dim: 125 151 141;
+  --pd-line: 42 66 58;
+  --pd-line2: 54 85 72;
+  --pd-accent: 52 211 153;
+  --pd-accent2: 110 231 183;
+  --pd-ink: 4 18 12;
+  --pd-amber: 251 191 36;
+  --pd-rose: 251 113 133;
+  --pd-card-shadow: 0 20px 40px -24px rgba(0, 0, 0, 0.5);
+  --pd-page-shadow: 0 30px 60px -30px rgba(0, 0, 0, 0.9), 0 0 60px -30px rgba(52, 211, 153, 0.35);
+  --pd-glow: rgba(52, 211, 153, 0.12);
+  --pd-glow2: rgba(56, 189, 248, 0.05);
 }
 
 body {
-  color: var(--foreground);
-  background: var(--background);
-  font-family: Arial, Helvetica, sans-serif;
+  @apply bg-pd-bg font-sans text-pd-text antialiased;
+  /* Soft emerald glow from the top, like polat.dev's window light */
+  background-image:
+    radial-gradient(ellipse 80% 50% at 50% -10%, var(--pd-glow), transparent 70%),
+    radial-gradient(ellipse 60% 40% at 100% 100%, var(--pd-glow2), transparent 70%);
+  background-attachment: fixed;
+}
+
+::selection {
+  background: rgb(var(--pd-accent) / 0.25);
+}
+
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+::-webkit-scrollbar-thumb {
+  background: rgb(var(--pd-line2));
+  border: 3px solid transparent;
+  background-clip: padding-box;
+  border-radius: 9px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
 }

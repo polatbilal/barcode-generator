@@ -1,117 +1,80 @@
-## Barkod Oluşturucu
+# Barkod Oluşturucu | Barcode Generator
 
-Bu proje, özelleştirilebilir metin görüntüleme özelliğine sahip barkodlar oluşturmak için [Next.js](https://nextjs.org) kullanılarak geliştirilmiştir.
+[Türkçe](#türkçe) | [English](#english)
 
-### react-barcode için Özel Düzenleme
+## Türkçe
 
-Barkodların altında özel metin görüntülemek için, `react-barcode` kütüphanesinin tip tanımlamasına aşağıdaki özelliği ekleyin:
-
-```typescript
-// node_modules/react-barcode/lib/index.d.ts
-text?: string;
-```
-
-Bu düzenleme şunları yapmanızı sağlar:
-
-- Orijinal değerlerle barkod oluşturma
-- Barkodun altında özel biçimlendirilmiş metin görüntüleme
-- Barkodun orijinal değerle taranabilir kalmasını sağlama
-
-Örnek kullanım:
-
-```typescript
-<Barcode
-  value="123456" // Barkod için orijinal değer
-  text="(12)3456" // Özel görüntüleme metni
-/>
-```
-
-### Başlangıç
-
-Öncelikle, geliştirme sunucusunu başlatın:
-
-```bash
-pnpm dev
-```
-
-Tarayıcınızda [http://localhost:3000](http://localhost:3000) adresini açarak sonucu görebilirsiniz.
+1D, GS1 ve 2D barkodlar için etiket hazırlama ve yazdırma aracı. [Next.js](https://nextjs.org) ve [bwip-js](https://github.com/metafloor/bwip-js) ile geliştirilmiştir.
 
 ### Özellikler
 
-- Tekli veya üçlü barkod görüntüleme modları
-- Özel metin biçimlendirme (örn. parantez ekleme)
-- Duyarlı tasarım
-- Sade ve basit arayüz
-- Yazdırmaya uygun sabit boyutlar (tekli için 10cm x 5cm, üçlü için 10cm x 15cm)
+- **22 barkod tipi**
+  - Perakende: EAN-13, EAN-8, UPC-A, UPC-E, ISBN
+  - Endüstriyel: Code 128, Code 39, Code 93, ITF, ITF-14, Codabar, MSI, Pharmacode
+  - GS1: GS1-128, GS1 DataBar, GS1 DataMatrix, GS1 QR
+  - 2D: QR, Data Matrix, PDF417, Aztec
+- **Satır bazında doğrulama:** Hatalı satırlar numarasıyla listelenir. Kontrol haneleri otomatik hesaplanır.
+- **Etiket şablonları**
+  - Termal rulo: 100×50, 60×40, 38×25 mm vb.
+  - A4 etiket kağıtları: 3×8, 2×7, 5×13 vb.
+  - Özel ölçü
+- **A4 sayfalarında başlangıç konumu:** Kısmen kullanılmış sayfalarda boş etiketten başlanabilir.
+- **Görünüm ayarları:** metin göster/gizle, metin boyutu (punto), barkod yüksekliği, kenar boşluğu ve "ilk N karakter parantez içinde" biçimi.
+- **Türkçe karakterler:** 2D kodlarda UTF-8 olarak kodlanır. 1D barkodlarda desteklenmediği için uyarı verilir.
+- **Kalıcı ayarlar:** Ayarlar ve veriler tarayıcıda saklanır.
+- **İki dilli arayüz:** Türkçe ve İngilizce.
 
-### Kullanılan Teknolojiler
-
-- [Next.js](https://nextjs.org) - React framework
-- [TypeScript](https://www.typescriptlang.org/) - Tip güvenliği
-- [Tailwind CSS](https://tailwindcss.com) - Stil
-- [react-barcode](https://www.npmjs.com/package/react-barcode) - Barkod oluşturma
-
-### Vercel'de Dağıtım
-
-Next.js uygulamanızı dağıtmanın en kolay yolu, Next.js'in yaratıcıları tarafından geliştirilen [Vercel Platform](https://vercel.com/new)'unu kullanmaktır.
-
-Daha fazla detay için [Next.js dağıtım dokümantasyonu](https://nextjs.org/docs/app/building-your-application/deploying)'na göz atın.
-
----
-
-# Barcode Generator | Barkod Oluşturucu
-
-[English](#barcode-generator) | [Türkçe](#barkod-oluşturucu-1)
-
-## Barcode Generator
-
-This is a [Next.js](https://nextjs.org) project for generating barcodes with customizable display text.
-
-### Custom Modification for react-barcode
-
-To enable custom text display under barcodes while keeping the original barcode value, add the following prop type to the `react-barcode` library's type definition:
-
-```typescript
-// node_modules/react-barcode/lib/index.d.ts
-text?: string;
-```
-
-This modification allows you to:
-
-- Generate barcodes with original values
-- Display custom formatted text under the barcode
-- Keep barcode scannable with original value
-
-Example usage:
-
-```typescript
-<Barcode
-  value="123456" // Original value for barcode
-  text="(12)3456" // Custom display text
-/>
-```
-
-### Getting Started
-
-First, run the development server:
+### Başlangıç
 
 ```bash
+pnpm install
 pnpm dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+### Yazdırma ipuçları
+
+- Yazdırma penceresinde ölçek **%100**, kenar boşluğu **Yok** olmalı.
+- Termal yazıcılarda kağıt boyutunu etiket ölçüsüne ayarlayın.
+
+### Kod yapısı
+
+| Yol | İçerik |
+| --- | --- |
+| `app/lib/symbologies.ts` | Barkod tipleri, örnekler, açıklamalar |
+| `app/lib/templates.ts` | Etiket şablonları ve sayfalama |
+| `app/lib/render.ts` | bwip-js ile SVG üretimi ve etikete sığdırma |
+| `app/lib/print.ts` | Yazdırma HTML'i ve iframe ile yazdırma |
+| `app/lib/i18n.tsx` | TR/EN çeviriler |
+| `app/components/` | Arayüz bileşenleri |
+
+---
+
+## English
+
+A label design and printing tool for 1D, GS1 and 2D barcodes, built with [Next.js](https://nextjs.org) and [bwip-js](https://github.com/metafloor/bwip-js).
 
 ### Features
 
-- Single or triple barcode display modes
-- Custom text formatting (e.g., adding parentheses)
-- Responsive design
-- Clean and simple interface
-- Print-friendly layout with fixed dimensions (10cm x 5cm for single, 10cm x 15cm for triple)
+- **22 symbologies**
+  - Retail: EAN/UPC, ISBN
+  - Industrial: Code 128/39/93, ITF, Codabar, MSI, Pharmacode
+  - GS1: GS1-128, DataBar, GS1 DataMatrix and QR
+  - 2D: QR, Data Matrix, PDF417, Aztec
+- **Per-line validation:** Invalid lines are reported with their line numbers. Check digits are computed automatically.
+- **Label templates:** thermal roll sizes, A4 label sheets and a custom size.
+- **Start position on A4 sheets:** Printing can start on the first empty label of a partially used sheet.
+- **Appearance settings:** text toggle, text size in points, bar height, padding and a "leading characters in parentheses" format.
+- **Persistent settings:** Settings and data are saved in the browser.
+- **Bilingual interface:** Turkish and English.
 
-### Technologies Used
+### Getting started
 
-- [Next.js](https://nextjs.org) - React framework
-- [TypeScript](https://www.typescriptlang.org/) - Type safety
-- [Tailwind CSS](https://tailwindcss.com) - Styling
-- [react-barcode](https://www.npmjs.com/package/react-barcode) - Barcode generation
+```bash
+pnpm install
+pnpm dev
+```
+
+### Printing tips
+
+- In the print dialog, set scale to **100%** and margins to **None**.
+- On thermal printers, set the paper size to the label size.
